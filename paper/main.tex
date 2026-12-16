@@ -1,0 +1,269 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{mathptmx}
+\usepackage[top=3cm, bottom=3cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage{hyperref}
+
+% judul bab dan subbab
+\titleformat{\section}{\normalfont\fontsize{11}{13}\bfseries}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\fontsize{11}{13}\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% caption tabel dan gambar
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+
+\onehalfspacing
+
+\begin{document}
+
+% judul, identitas penulis
+\begin{center}
+    {\fontsize{14}{17}\selectfont \textbf{PEMODELAN SPASIAL DETERMINAN KEMISKINAN DI PROVINSI JAWA TENGAH TAHUN 2025 MENGGUNAKAN \textit{GEOGRAPHICALLY WEIGHTED REGRESSION}}} \\[12pt]
+    {\fontsize{11}{13}\selectfont \textbf{Ahza Taradiva Pasha\textsuperscript{1*}}} \\[6pt]
+    {\fontsize{10}{12}\selectfont \textsuperscript{1}Departemen Statistika, Fakultas Sains dan Matematika, Universitas Diponegoro \\
+    *e-mail: \texttt{ahzasasa@students.undip.ac.id}}
+\end{center}
+
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+% abstrak (indonesia)
+\begin{singlespace}
+\noindent \textbf{ABSTRAK}
+
+\noindent
+Ketimpangan tingkat kemiskinan antarkabupaten/kota di Provinsi Jawa Tengah mengindikasikan adanya variasi karakteristik geografis dan sosial-ekonomi yang tidak dapat ditangkap secara optimal oleh model regresi global. Penelitian ini bertujuan menganalisis pola autokorelasi spasial serta memodelkan heterogenitas spasial faktor-faktor yang memengaruhi persentase penduduk miskin di 35 kabupaten/kota Provinsi Jawa Tengah tahun 2025 menggunakan metode \textit{Geographically Weighted Regression} (GWR). Lima variabel independen dipilih merepresentasikan lima dimensi utama kemiskinan, yakni Rata-rata Lama Sekolah (RLS), Tingkat Pengangguran Terbuka (TPT) jenjang pendidikan menengah, Umur Harapan Hidup (UHH), Laju Pertumbuhan Produk Domestik Regional Bruto (PDRB), dan persentase rumah tangga dengan akses sanitasi layak. Hasil pengujian Indeks Moran membuktikan adanya pengelompokan spasial yang signifikan pada tingkat kemiskinan ($I = 0{,}1805$; $p = 0{,}0420$). Model GWR mampu meningkatkan koefisien determinasi ($R^2$) dari $49{,}34\%$ pada regresi global (OLS) menjadi $56{,}10\%$ pada pembobot \textit{Fixed Gaussian} dan $64{,}81\%$ pada pembobot \textit{Adaptive Bisquare}, disertai penurunan nilai \textit{Akaike Information Criterion} (AIC). Estimasi parameter lokal mengungkap bahwa Rata-rata Lama Sekolah (RLS) merupakan determinan utama yang berpengaruh signifikan negatif menekan kemiskinan di seluruh kabupaten/kota dengan besaran koefisien lokal berkisar antara $-1{,}406$ hingga $-1{,}120$.
+
+\vspace{4pt}
+\noindent \textit{\textbf{Kata kunci:} Kemiskinan, Geographically Weighted Regression, Heterogenitas Spasial, Jawa Tengah, Rata-rata Lama Sekolah.}
+\end{singlespace}
+
+\vspace{8pt}
+
+% abstrak (inggris)
+\begin{singlespace}
+\noindent \textbf{\textit{ABSTRACT}}
+
+\noindent \textit{Disparities in poverty rates across regencies and municipalities in Central Java Province indicate spatial variations in geographical and socio-economic characteristics that cannot be adequately captured by global regression models. This study aims to analyze spatial autocorrelation patterns and model the spatial heterogeneity of determinants affecting the percentage of poor population across 35 regencies/municipalities in Central Java in 2025 using Geographically Weighted Regression (GWR). Five explanatory variables were selected to represent five core poverty dimensions: Mean Years of Schooling (RLS), Open Unemployment Rate (TPT) for secondary education graduates, Life Expectancy at Birth (UHH), Gross Regional Domestic Product (GRDP) growth rate, and percentage of households with access to proper sanitation. Global Moran's I test confirms significant positive spatial clustering in poverty rates ($I = 0.1805$; $p = 0.0420$). The GWR models substantially improve the coefficient of determination ($R^2$) from $49.34\%$ in global Ordinary Least Squares (OLS) to $56.10\%$ under the Fixed Gaussian kernel and $64.81\%$ under the Adaptive Bisquare kernel, accompanied by lower Akaike Information Criterion (AIC) values. Local parameter estimates reveal that Mean Years of Schooling is the primary determinant exerting a significant negative effect on poverty across all regions, with local coefficients ranging from $-1.406$ to $-1.120$.}
+
+\vspace{4pt}
+\noindent \textit{\textbf{Keywords:} Poverty, Geographically Weighted Regression, Spatial Heterogeneity, Central Java, Mean Years of Schooling.}
+\end{singlespace}
+
+\vspace{6pt}
+\hrule
+\vspace{10pt}
+
+% pendahuluan
+\section{Pendahuluan}
+
+Pengentasan kemiskinan merupakan prioritas strategis dalam perencanaan pembangunan ekonomi daerah di Indonesia, termasuk di Provinsi Jawa Tengah sebagai salah satu provinsi berpenduduk terpadat di Pulau Jawa. Meskipun angka kemiskinan provinsi secara agregat menunjukkan tren penurunan, sebaran persentase penduduk miskin antarkabupaten/kota di Jawa Tengah masih memperlihatkan ketimpangan geografis yang nyata. Wilayah perkotaan seperti Kota Salatiga ($3{,}31\%$) dan Kota Semarang ($4{,}02\%$) mencatat tingkat kemiskinan yang rendah, sedangkan sejumlah kabupaten di bagian barat daya dan pegunungan tengah seperti Kabupaten Brebes, Kabupaten Kebumen, dan Kabupaten Banjarnegara masih memiliki persentase penduduk miskin di atas $13\%$.
+
+Kemiskinan merupakan fenomena multidimensi yang dipengaruhi oleh berbagai faktor struktural. Menurut \textit{Human Capital Theory} \cite{becker1964}, kualitas pendidikan meningkatkan produktivitas tenaga kerja dan kapasitas pendapatan rumah tangga. Di sisi lain, teori lingkaran setan kemiskinan (\textit{vicious circle of poverty}) menyoroti keterkaitan erat antara pengangguran di pasar tenaga kerja dan rendahnya daya beli masyarakat \cite{nurkse1953}. Pendekatan kapabilitas (\textit{capability approach}) dan indeks kemiskinan multidimensi turut menegaskan bahwa derajat kesehatan serta akses terhadap fasilitas sanitasi layak merupakan komponen esensial kesejahteraan \cite{sen1999, alkire2011}, di samping laju pertumbuhan ekonomi makro daerah \cite{todaro2020}.
+
+Pemodelan determinan kemiskinan lintas wilayah umumnya menggunakan regresi linier berganda global (\textit{Ordinary Least Squares}/OLS) yang mengasumsikan parameter regresi bersifat konstan di seluruh lokasi pengamatan. Asumsi homogenitas spasial tersebut sering kali tidak terpenuhi pada data regional karena perbedaan karakteristik ekonomi, topografi, serta interaksi antarwilayah menimbulkan efek ketergantungan spasial (\textit{spatial dependence}) dan heterogenitas spasial (\textit{spatial heterogeneity}) \cite{fotheringham2002}. Untuk mengatasi keterbatasan tersebut, metode \textit{Geographically Weighted Regression} (GWR) mengizinkan parameter regresi bervariasi secara lokal mengikuti koordinat geografis tiap daerah \cite{fotheringham2002, yasin2020}. Sejumlah penelitian terdahulu membuktikan bahwa GWR menghasilkan performa pemodelan kemiskinan yang lebih akurat dibandingkan OLS \cite{saefuddin2012, widayaka2018, hidayat2021}. Oleh karena itu, penelitian ini memodelkan faktor penentu kemiskinan di 35 kabupaten/kota Provinsi Jawa Tengah tahun 2025 menggunakan GWR untuk merumuskan arah kebijakan pengentasan kemiskinan yang spesifik wilayah.
+
+% tinjauan pustaka
+\section{Tinjauan Pustaka}
+
+\subsection{Regresi Linier Berganda dan Uji Multikolinearitas}
+Model regresi linier berganda global dengan variabel respons $y_i$ dan $p$ variabel prediktor pada lokasi ke-$i$ ($i = 1, 2, \dots, n$) dinyatakan sebagai:
+\begin{equation}
+    y_i = \beta_0 + \sum_{k=1}^{p} \beta_k x_{ik} + \varepsilon_i
+\end{equation}
+dengan $\beta_0$ adalah intersep global, $\beta_k$ adalah koefisien regresi ke-$k$, dan $\varepsilon_i \sim \text{IIDN}(0, \sigma^2)$ \cite{yasin2020}. Untuk memastikan tidak terdapat korelasi linier yang kuat antarvariabel independen, digunakan nilai \textit{Variance Inflation Factor} (VIF):
+\begin{equation}
+    \text{VIF}_k = \frac{1}{1 - R_k^2}
+\end{equation}
+dengan $R_k^2$ merupakan koefisien determinasi dari regresi variabel $X_k$ terhadap variabel prediktor lainnya. Model dinyatakan bebas multikolinearitas apabila nilai $\text{VIF}_k < 10$.
+
+\subsection{Autokorelasi Spasial (Indeks Moran)}
+Pengujian autokorelasi spasial global bertujuan mendeteksi keberadaan pengelompokan nilai variabel respons antarwilayah yang saling bertetangga menggunakan statistik Indeks Moran ($I$):
+\begin{equation}
+    I = \frac{n \sum_{i=1}^{n} \sum_{j=1}^{n} w_{ij} (y_i - \bar{y})(y_j - \bar{y})}{\left(\sum_{i=1}^{n} \sum_{j=1}^{n} w_{ij}\right) \sum_{i=1}^{n} (y_i - \bar{y})^2}
+\end{equation}
+dengan $w_{ij}$ adalah elemen matriks pembobot ketetanggaan spasial \textit{Queen Contiguity} yang telah terstandarisasi baris \cite{yasin2020}.
+
+\subsection{\textit{Geographically Weighted Regression} (GWR)}
+Model GWR merupakan pengembangan regresi global yang memungkinkan setiap parameter regresi bervariasi menurut koordinat geografis $(u_i, v_i)$ \cite{fotheringham2002}:
+\begin{equation}
+    y_i = \beta_0(u_i, v_i) + \sum_{k=1}^{p} \beta_k(u_i, v_i) x_{ik} + \varepsilon_i
+\end{equation}
+Estimasi vektor parameter lokal pada lokasi ke-$i$ diperoleh menggunakan metode \textit{Weighted Least Squares} (WLS):
+\begin{equation}
+    \hat{\boldsymbol{\beta}}(u_i, v_i) = \left(\mathbf{X}^T \mathbf{W}(u_i, v_i) \mathbf{X}\right)^{-1} \mathbf{X}^T \mathbf{W}(u_i, v_i) \mathbf{y}
+\end{equation}
+dengan $\mathbf{W}(u_i, v_i) = \text{diag}(w_{i1}, w_{i2}, \dots, w_{in})$ adalah matriks pembobot spasial. Dua fungsi kernel pembobot yang umum digunakan adalah \textit{Fixed Gaussian} pada Persamaan~(6) dan \textit{Adaptive Bisquare} pada Persamaan~(7):
+\begin{equation}
+    w_{ij} = \exp\left(-\frac{1}{2}\left(\frac{d_{ij}}{b}\right)^2\right)
+\end{equation}
+\begin{equation}
+    w_{ij} = \begin{cases} 
+        \left[1 - \left(\dfrac{d_{ij}}{b_i}\right)^2\right]^2, & \text{jika } d_{ij} < b_i \\
+        0, & \text{jika } d_{ij} \ge b_i
+    \end{cases}
+\end{equation}
+dengan $d_{ij} = \sqrt{(u_i - u_j)^2 + (v_i - v_j)^2}$ adalah jarak Euclidean antarwilayah dan $b$ adalah parameter \textit{bandwidth} optimal yang dipilih berdasarkan nilai \textit{Corrected Akaike Information Criterion} ($\text{AICc}$) terkecil \cite{fotheringham2002}.
+
+% metode penelitian
+\section{Metode Penelitian}
+
+\subsection{Sumber Data dan Variabel Penelitian}
+Data yang digunakan merupakan data sekunder yang diperoleh dari publikasi Badan Pusat Statistik (BPS) Provinsi Jawa Tengah tahun 2025 dengan unit pengamatan sebanyak $n = 35$ kabupaten/kota. Koordinat titik pusat wilayah (\textit{centroid}) $(u_i, v_i)$ diekstrak dari peta batas administrasi \textit{Database of Global Administrative Areas} (GADM) versi 4.1. Variabel penelitian disajikan pada Tabel~\ref{tab:variabel}.
+
+\begin{table}[H]
+    \centering
+    \caption{Definisi Operasional Variabel Penelitian}
+    \label{tab:variabel}
+    \begin{singlespace}
+    \small
+    \begin{tabular}{lllc}
+        \toprule
+        \textbf{Notasi} & \textbf{Nama Variabel} & \textbf{Dimensi Kemiskinan} & \textbf{Satuan} \\
+        \midrule
+        $Y$ & Persentase Penduduk Miskin & Kemiskinan Moneter & Persen ($\%$) \\
+        $X_1$ & Rata-rata Lama Sekolah (RLS) & Modal Manusia (Pendidikan) & Tahun \\
+        $X_2$ & Tingkat Pengangguran Terbuka (TPT) Menengah & Pasar Tenaga Kerja & Persen ($\%$) \\
+        $X_3$ & Umur Harapan Hidup (UHH) saat Lahir & Modal Manusia (Kesehatan) & Tahun \\
+        $X_4$ & Laju Pertumbuhan PDRB ADHK & Makroekonomi Daerah & Persen ($\%$) \\
+        $X_5$ & Rumah Tangga dengan Akses Sanitasi Layak & Infrastruktur Dasar & Persen ($\%$) \\
+        \bottomrule
+    \end{tabular}
+    \end{singlespace}
+\end{table}
+
+\subsection{Langkah-Langkah Analisis}
+Tahapan analisis data dalam penelitian ini dilaksanakan sebagai berikut:
+\begin{enumerate}
+    \item Melakukan eksplorasi data dan pemetaan distribusi spasial persentase penduduk miskin di Provinsi Jawa Tengah tahun 2025.
+    \item Mengestimasi model regresi linier berganda global (OLS) serta memeriksa asumsi non-multikolinearitas menggunakan nilai VIF.
+    \item Melakukan pengujian autokorelasi spasial global menggunakan statistik Indeks Moran dengan pembobot \textit{Queen Contiguity}.
+    \item Menentukan \textit{bandwidth} optimal berdasarkan kriteria $\text{AICc}$ dan mengestimasi model GWR dengan fungsi kernel \textit{Fixed Gaussian} serta \textit{Adaptive Bisquare}.
+    \item Membandingkan kebaikan model antara OLS global dan GWR berdasarkan kriteria $R^2$, \textit{Adjusted} $R^2$, AIC, $\text{AICc}$, dan \textit{Residual Sum of Squares} (RSS).
+    \item Melakukan uji signifikansi parameter lokal GWR secara parsial pada taraf nyata $\alpha = 5\%$, memetakan variasi koefisien lokal, serta menyusun interpretasi kebijakan.
+\end{enumerate}
+
+% hasil dan pembahasan
+\section{Hasil dan Pembahasan}
+
+\subsection{Sebaran Spasial Kemiskinan Jawa Tengah Tahun 2025}
+Sebaran geografis persentase penduduk miskin di 35 kabupaten/kota Provinsi Jawa Tengah tahun 2025 disajikan pada Gambar~\ref{fig:sebaran_kemiskinan}. Terlihat bahwa kantong kemiskinan tinggi (gradasi warna merah tua) terkonsentrasi di wilayah barat daya hingga pegunungan tengah, meliputi Kabupaten Brebes, Banyumas, Purbalingga, Banjarnegara, Kebumen, dan Wonosobo, serta Kabupaten Rembang di pesisir timur laut. Sebaliknya, wilayah perkotaan seperti Kota Salatiga, Kota Semarang, Kota Surakarta, dan Kota Magelang memiliki tingkat kemiskinan yang relatif rendah.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../visualisasi/peta_sebaran_kemiskinan_2025.png}
+    \caption{Sebaran Persentase Penduduk Miskin di Provinsi Jawa Tengah Tahun 2025}
+    \label{fig:sebaran_kemiskinan}
+\end{figure}
+
+Hasil pengujian autokorelasi spasial menghasilkan nilai Indeks Moran variabel kemiskinan sebesar $I = 0{,}1805$ dengan $p\text{-value} = 0{,}0420$ ($\alpha = 5\%$). Nilai Indeks Moran yang positif dan signifikan membuktikan adanya pengelompokan spasial (\textit{spatial clustering}), di mana daerah dengan kemiskinan tinggi cenderung dikelilingi oleh daerah bertetangga dengan karakteristik kemiskinan tinggi pula.
+
+\subsection{Estimasi Regresi Global (OLS) dan Uji Multikolinearitas}
+Hasil estimasi model regresi linier global beserta nilai VIF disajikan pada Tabel~\ref{tab:ols}. Seluruh variabel prediktor memiliki nilai $\text{VIF} < 5$, sehingga model bebas dari pelanggaran asumsi multikolinearitas.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil Estimasi Regresi Global (OLS) dan Nilai VIF}
+    \label{tab:ols}
+    \begin{singlespace}
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+        \textbf{Variabel} & \textbf{Koefisien} & \textbf{Std. Error} & \textbf{$t$-hitung} & \textbf{$p$-value} & \textbf{VIF} \\
+        \midrule
+        Konstanta & $21{,}9880$ & $38{,}054$ & $0{,}578$ & $0{,}568$ & -- \\
+        Rata-rata Lama Sekolah ($X_1$) & $-1{,}3662$ & $0{,}499$ & $-2{,}740$ & $0{,}010^*$ & $3{,}228$ \\
+        TPT Menengah ($X_2$) & $0{,}1410$ & $0{,}184$ & $0{,}766$ & $0{,}450$ & $1{,}475$ \\
+        Umur Harapan Hidup ($X_3$) & $-0{,}0352$ & $0{,}539$ & $-0{,}065$ & $0{,}948$ & $3{,}952$ \\
+        Pertumbuhan PDRB ($X_4$) & $-0{,}2019$ & $0{,}331$ & $-0{,}609$ & $0{,}547$ & $1{,}032$ \\
+        Akses Sanitasi Layak ($X_5$) & $0{,}0164$ & $0{,}040$ & $0{,}415$ & $0{,}681$ & $1{,}339$ \\
+        \midrule
+        \multicolumn{6}{l}{\footnotesize $R^2 = 0{,}4934$; Adjusted $R^2 = 0{,}4061$; $F\text{-hitung} = 5{,}650$ ($p = 0{,}0009$); $^*$Signifikan pada $\alpha = 5\%$.} \\
+        \bottomrule
+    \end{tabular}
+    \end{singlespace}
+\end{table}
+
+Secara simultan, kelima variabel prediktor berpengaruh signifikan terhadap tingkat kemiskinan ($F = 5{,}650$; $p = 0{,}0009$) dengan nilai $R^2 = 49{,}34\%$. Secara parsial pada level global, hanya Rata-rata Lama Sekolah ($X_1$) yang berpengaruh signifikan negatif ($t = -2{,}740$; $p = 0{,}010$).
+
+\subsection{Perbandingan Kebaikan Model OLS dan GWR}
+Perbandingan performa antara regresi global (OLS) dan model GWR menggunakan pembobot \textit{Fixed Gaussian} maupun \textit{Adaptive Bisquare} ditunjukkan pada Tabel~\ref{tab:perbandingan}.
+
+\begin{table}[H]
+    \centering
+    \caption{Perbandingan Kebaikan Model OLS Global dan GWR}
+    \label{tab:perbandingan}
+    \begin{singlespace}
+    \small
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Model} & \textbf{Bandwidth} & \textbf{$R^2$} & \textbf{Adj. $R^2$} & \textbf{AIC} & \textbf{AICc} & \textbf{RSS} \\
+        \midrule
+        OLS Global & -- & $0{,}4934$ & $0{,}4061$ & $158{,}42$ & $162{,}56$ & $134{,}39$ \\
+        GWR (\textit{Fixed Gaussian}) & $1{,}28$ & $0{,}5610$ & $0{,}4411$ & $158{,}01$ & $164{,}04$ & $116{,}38$ \\
+        GWR (\textit{Adaptive Bisquare}) & $33$ & $0{,}6481$ & $0{,}5029$ & $155{,}53$ & $166{,}85$ & $93{,}35$ \\
+        \bottomrule
+    \end{tabular}
+    \end{singlespace}
+\end{table}
+
+Berdasarkan Tabel~\ref{tab:perbandingan}, pemodelan GWR memberikan peningkatan kebaikan model yang jelas dibandingkan OLS global. Koefisien determinasi ($R^2$) meningkat dari $49{,}34\%$ menjadi $56{,}10\%$ pada GWR \textit{Fixed Gaussian} dan mencapai $64{,}81\%$ pada GWR \textit{Adaptive Bisquare}, disertai penurunan nilai AIC serta jumlah kuadrat galat (RSS) dari $134{,}39$ menjadi $116{,}38$ dan $93{,}35$.
+
+\subsection{Variasi Spasial Parameter Lokal dan Interpretasi Kebijakan}
+Ringkasan statistik deskriptif koefisien lokal model GWR \textit{Fixed Gaussian} disajikan pada Tabel~\ref{tab:lokal}, sedangkan pola variasi spasial koefisien lokal Rata-rata Lama Sekolah ($\beta_1$) dan nilai \textit{Local} $R^2$ ditampilkan pada Gambar~\ref{fig:lokal}.
+
+\begin{table}[H]
+    \centering
+    \caption{Ringkasan Statistik Estimasi Parameter Lokal Model GWR}
+    \label{tab:lokal}
+    \begin{singlespace}
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+        \textbf{Parameter} & \textbf{Mean} & \textbf{Std. Dev.} & \textbf{Minimum} & \textbf{Median} & \textbf{Maksimum} \\
+        \midrule
+        Intersep ($\beta_0$) & $24{,}278$ & $9{,}170$ & $10{,}798$ & $22{,}592$ & $46{,}155$ \\
+        Rata-rata Lama Sekolah ($\beta_1$) & $-1{,}300$ & $0{,}079$ & $-1{,}406$ & $-1{,}309$ & $-1{,}120$ \\
+        TPT Menengah ($\beta_2$) & $0{,}178$ & $0{,}006$ & $0{,}163$ & $0{,}180$ & $0{,}188$ \\
+        Umur Harapan Hidup ($\beta_3$) & $-0{,}069$ & $0{,}157$ & $-0{,}439$ & $-0{,}040$ & $0{,}166$ \\
+        Pertumbuhan PDRB ($\beta_4$) & $-0{,}270$ & $0{,}056$ & $-0{,}329$ & $-0{,}283$ & $-0{,}115$ \\
+        Akses Sanitasi Layak ($\beta_5$) & $0{,}015$ & $0{,}022$ & $-0{,}023$ & $0{,}013$ & $0{,}061$ \\
+        \bottomrule
+    \end{tabular}
+    \end{singlespace}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../visualisasi/peta_koefisien_rls_dan_local_r2.png}
+    \caption{Sebaran Koefisien Lokal Rata-rata Lama Sekolah ($\beta_1$) dan Nilai \textit{Local} $R^2$}
+    \label{fig:lokal}
+\end{figure}
+
+Hasil pengujian signifikansi parsial lokal ($|t| \ge 2{,}032$ pada $\alpha = 5\%$) menunjukkan bahwa variabel Rata-rata Lama Sekolah ($X_1$) berpengaruh signifikan negatif terhadap tingkat kemiskinan di seluruh 35 kabupaten/kota Provinsi Jawa Tengah. Besaran elastisitas koefisien lokal $\beta_1$ bervariasi antara $-1{,}406$ hingga $-1{,}120$ (Gambar~\ref{fig:lokal}a), yang berarti setiap peningkatan 1 tahun rata-rata lama sekolah mampu menurunkan persentase penduduk miskin sebesar $1{,}12\%$ hingga $1{,}41\%$. Sensitivitas penurunan kemiskinan tertinggi berada di wilayah bagian barat dan selatan Jawa Tengah yang memiliki rata-rata lama sekolah relatif rendah. Sementara itu, nilai \textit{Local} $R^2$ bervariasi antara $0{,}5444$ hingga $0{,}5763$ (Gambar~\ref{fig:lokal}b), menunjukkan bahwa model memiliki daya jelas paling tinggi pada klaster wilayah tengah hingga timur laut. Temuan ini mengonfirmasi \textit{Human Capital Theory} \cite{becker1964} bahwa investasi pendidikan merupakan instrumen paling konsisten dalam memutus rantai kemiskinan struktural di Jawa Tengah.
+
+% kesimpulan
+\section{Kesimpulan}
+
+Berdasarkan hasil analisis spasial determinan kemiskinan di Provinsi Jawa Tengah tahun 2025, diperoleh tiga kesimpulan utama. Pertama, persentase penduduk miskin antarkabupaten/kota menunjukkan autokorelasi spasial positif yang signifikan ($I = 0{,}1805$; $p = 0{,}0420$) dengan konsentrasi kemiskinan tinggi di bagian barat daya hingga pegunungan tengah. Kedua, pemodelan \textit{Geographically Weighted Regression} (GWR) terbukti lebih baik dibandingkan regresi linier global (OLS), ditunjukkan oleh kenaikan nilai $R^2$ dari $49{,}34\%$ menjadi $56{,}10\%$--$64{,}81\%$ serta penurunan nilai AIC dan RSS. Ketiga, Rata-rata Lama Sekolah (RLS) merupakan determinan utama yang berpengaruh signifikan negatif di seluruh 35 kabupaten/kota dengan variasi koefisien lokal antara $-1{,}406$ hingga $-1{,}120$. Oleh karena itu, kebijakan pengentasan kemiskinan di Jawa Tengah perlu difokuskan pada percepatan wajib belajar 12 tahun dan perluasan akses pendidikan menengah, khususnya pada wilayah dengan capaian lama sekolah rendah dan sensitivitas koefisien lokal tertinggi.
+
+% daftar pustaka
+\begin{singlespace}
+\bibliographystyle{unsrt}
+\bibliography{referensi}
+\end{singlespace}
+
+\end{document}

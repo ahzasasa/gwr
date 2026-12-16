@@ -1,0 +1,58 @@
+\begin{thebibliography}{10}
+
+\bibitem{becker1964}
+Gary~S. Becker.
+\newblock {\em Human Capital: A Theoretical and Empirical Analysis, with
+  Special Reference to Education}.
+\newblock University of Chicago Press, 1964.
+
+\bibitem{nurkse1953}
+Ragnar Nurkse.
+\newblock {\em Problems of Capital Formation in Underdeveloped Countries}.
+\newblock Oxford University Press, 1953.
+
+\bibitem{sen1999}
+Amartya Sen.
+\newblock {\em Development as Freedom}.
+\newblock Oxford University Press, 1999.
+
+\bibitem{alkire2011}
+Sabina Alkire and James Foster.
+\newblock Counting and multidimensional poverty measurement.
+\newblock {\em Journal of Public Economics}, 95(7--8):476--487, 2011.
+
+\bibitem{todaro2020}
+Michael~P. Todaro and Stephen~C. Smith.
+\newblock {\em Economic Development}.
+\newblock Pearson, 13th edition, 2020.
+
+\bibitem{fotheringham2002}
+A.~Stewart Fotheringham, Chris Brunsdon, and Martin Charlton.
+\newblock {\em Geographically Weighted Regression: The Analysis of Spatially
+  Varying Relationships}.
+\newblock John Wiley \& Sons, 2002.
+
+\bibitem{yasin2020}
+Hasbi Yasin, Arief~Rachman Hakim, and Budi Warsito.
+\newblock {\em Regresi Spasial (Aplikasi dengan R)}.
+\newblock Wade Group, 2020.
+
+\bibitem{saefuddin2012}
+Asep Saefuddin, N.~A. Setiabudi, and Anwar Fitrianto.
+\newblock On comparison between ordinary linear regression and geographically
+  weighted regression: With application to indonesian poverty data.
+\newblock {\em European Journal of Scientific Research}, 78(3):393--405, 2012.
+
+\bibitem{widayaka2018}
+P.~Widayaka and D.~D. Prastyo.
+\newblock Pemodelan kemiskinan di provinsi jawa tengah menggunakan metode
+  \textit{Geographically Weighted Regression} (gwr).
+\newblock {\em Jurnal Sains dan Seni ITS}, 7(2):D248--D253, 2018.
+
+\bibitem{hidayat2021}
+R.~Hidayat and Hasbi Yasin.
+\newblock Pemodelan persentase penduduk miskin di jawa tengah menggunakan
+  \textit{Mixed Geographically Weighted Regression} (mgwr).
+\newblock {\em Jurnal Gaussian}, 10(2):210--220, 2021.
+
+\end{thebibliography}
